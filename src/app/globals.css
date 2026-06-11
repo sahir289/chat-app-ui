@@ -1,0 +1,658 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    /* Brand: navy primary, gold accent (see landing + auth) */
+    --color-primary: #292555;
+    --color-primary-dark: #352d6a;
+    --color-primary-light: #eaaa3c;
+    --color-secondary: #536878;
+    --color-accent: #91A3B0;
+    --color-dark: #36454F;
+    --color-background: #FFFFFF;
+    --color-surface: #F8FAFC;
+    --color-border: #E2E8F0;
+    --color-text: #1E293B;
+    --color-text-muted: #64748B;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-info: #3B82F6;
+
+    /* Dashboard: selection / focus tints derived from primary (no gradients) */
+    --color-selection-bg: color-mix(in srgb, var(--color-primary) 10%, white);
+    --color-selection-bg-hover: color-mix(in srgb, var(--color-primary) 6%, white);
+    /* Sidebar nav active: light gold wash (matches logo gold --color-primary-light) */
+    --color-sidebar-active-bg: color-mix(in srgb, var(--color-primary-light) 24%, white);
+
+    --font-heading-fallback: var(--font-heading), "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body-fallback: var(--font-body), "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+
+    /* Landing/Auth shared hero background (keep consistent across pages) */
+    --app-hero-gradient: linear-gradient(180deg, #ffffff 0%, #ffebb6 106.55%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis adds .lenis to html; avoid stacking CSS smooth-scroll with Lenis lerping */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Hide scrollbar for Chrome, Safari, Edge */
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  /* Hide scrollbar for Firefox */
+  html {
+    scrollbar-width: none;
+  }
+
+  /* Hide scrollbar for IE/old Edge */
+  body {
+    -ms-overflow-style: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: #0F172A;
+      --color-surface: #1E293B;
+      --color-border: #334155;
+      --color-text: #F1F5F9;
+      --color-text-muted: #94A3B8;
+      --color-selection-bg: color-mix(in srgb, var(--color-primary) 22%, var(--color-surface));
+      --color-selection-bg-hover: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+      --color-sidebar-active-bg: color-mix(in srgb, var(--color-primary-light) 20%, var(--color-surface));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body-fallback);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.65;
+    letter-spacing: -0.012em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-heading-fallback);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading-fallback);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  button {
+    font-family: var(--font-heading-fallback);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.015em;
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body-fallback);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.012em;
+  }
+
+  a {
+    cursor: pointer;
+  }
+
+  strong,
+  b {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .ant-typography,
+  .ant-input,
+  .ant-input-affix-wrapper,
+  .ant-input-number,
+  .ant-select,
+  .ant-picker,
+  .ant-table,
+  .ant-dropdown,
+  .ant-modal,
+  .ant-empty,
+  .ant-message,
+  .ant-notification {
+    font-family: var(--font-body-fallback);
+    letter-spacing: -0.012em;
+  }
+
+  .ant-btn,
+  .ant-menu-title-content,
+  .ant-tabs-tab-btn,
+  .ant-collapse-header-text,
+  .ant-steps-item-title {
+    font-family: var(--font-heading-fallback);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .app-hero-bg {
+    background: var(--app-hero-gradient);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(at 0% 0%, rgba(45, 104, 196, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(83, 104, 120, 0.08) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(145, 163, 176, 0.06) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(45, 104, 196, 0.05) 0px, transparent 50%);
+  }
+
+  /* Auth: match landing HeroSection background */
+  .auth-hero-bg {
+    background: var(--app-hero-gradient);
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /**
+   * Landing: Ant Design `<App>` sets global `a` color (link blue). Next.js `<Link>` is an `<a>`;
+   * these utilities win with !important so brand colors (#292555 / #EAAA3C) apply.
+   */
+  .ant-app a.landing-cta-primary {
+    background-color: #292555 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-cta-primary:hover {
+    background-color: #352d6a !important;
+    color: #fff !important;
+  }
+
+  .ant-app a.landing-cta-primary:visited {
+    color: #fff !important;
+  }
+
+  .ant-app a.landing-cta-primary svg {
+    color: #fff !important;
+  }
+
+  .ant-app a.landing-cta-secondary {
+    background-color: #fff !important;
+    color: #292555 !important;
+    border: 1px solid rgba(41, 37, 85, 0.22) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-cta-secondary:hover {
+    border-color: rgba(41, 37, 85, 0.4) !important;
+    background-color: rgba(41, 37, 85, 0.04) !important;
+    color: #292555 !important;
+  }
+
+  .ant-app a.landing-cta-secondary:visited {
+    color: #292555 !important;
+  }
+
+  /**
+   * Hero (HeroSection): Ant Design `<App>` forces link blue on `<a>`.
+   * These beat Ant so navbar + hero CTAs use QueriesResolve charcoal / cream.
+   */
+  .ant-app a.hero-nav-link {
+    color: #242424 !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.hero-nav-link:hover {
+    color: #e5a500 !important;
+  }
+
+  .ant-app a.hero-nav-link:visited {
+    color: #242424 !important;
+  }
+
+  .ant-app a.hero-nav-logo {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+
+  .ant-app a.hero-nav-logo:hover {
+    opacity: 0.92;
+  }
+
+  .ant-app a.hero-nav-logo:visited {
+    color: inherit !important;
+  }
+
+  .ant-app a.hero-cta-solid {
+    background-color: #242424 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .ant-app a.hero-cta-solid:hover {
+    background-color: #1a1a1a !important;
+    color: #fff !important;
+  }
+
+  .ant-app a.hero-cta-solid:visited {
+    color: #fff !important;
+  }
+
+  .ant-app a.hero-cta-soft {
+    background-color: #efe4cf !important;
+    color: #242424 !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(36, 36, 36, 0.08) !important;
+  }
+
+  .ant-app a.hero-cta-soft:hover {
+    background-color: #e8dcc0 !important;
+    color: #242424 !important;
+  }
+
+  .ant-app a.hero-cta-soft:visited {
+    color: #242424 !important;
+  }
+
+  .ant-app a.hero-cta-outline {
+    background-color: transparent !important;
+    color: #242424 !important;
+    border: 1px solid #242424 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+
+  .ant-app a.hero-cta-outline:hover {
+    background-color: rgba(36, 36, 36, 0.05) !important;
+    color: #242424 !important;
+    border-color: #242424 !important;
+  }
+
+  .ant-app a.hero-cta-outline:visited {
+    color: #242424 !important;
+  }
+
+  .ant-app a.landing-nav-muted {
+    color: rgba(41, 37, 85, 0.9) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-nav-muted:hover {
+    color: #eaaa3c !important;
+  }
+
+  .ant-app a.landing-nav-muted:visited {
+    color: rgba(41, 37, 85, 0.9) !important;
+  }
+
+  .ant-app a.landing-nav-active {
+    color: #eaaa3c !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-nav-active:hover,
+  .ant-app a.landing-nav-active:visited {
+    color: #eaaa3c !important;
+  }
+
+  .ant-app a.landing-login {
+    color: rgba(41, 37, 85, 0.9) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-login:hover {
+    color: #eaaa3c !important;
+    background-color: rgba(41, 37, 85, 0.05) !important;
+  }
+
+  .ant-app a.landing-login:visited {
+    color: rgba(41, 37, 85, 0.9) !important;
+  }
+
+  /* White CTA on dark band (e.g. bottom CTA section) */
+  .ant-app a.landing-cta-inverted {
+    background-color: #fff !important;
+    color: #292555 !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-cta-inverted:hover {
+    background-color: #eaaa3c !important;
+    color: #292555 !important;
+  }
+
+  .ant-app a.landing-cta-inverted:visited {
+    color: #292555 !important;
+  }
+
+  .ant-app a.landing-footer-inline {
+    color: rgba(41, 37, 85, 0.85) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-footer-inline:hover {
+    color: #eaaa3c !important;
+    text-decoration: underline !important;
+  }
+
+  .ant-app a.landing-footer-inline:visited {
+    color: rgba(41, 37, 85, 0.85) !important;
+  }
+
+  /* Dark landing footer */
+  .ant-app a.landing-footer-muted {
+    color: rgba(255, 255, 255, 0.55) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-footer-muted:hover {
+    color: #ffffff !important;
+  }
+
+  .ant-app a.landing-footer-muted:visited {
+    color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  .ant-app a.landing-footer-active {
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-decoration: none !important;
+  }
+
+  .ant-app a.landing-footer-active:hover,
+  .ant-app a.landing-footer-active:visited {
+    color: #eaaa3c !important;
+  }
+
+  /* Auth pages — shared layout (matches landing white + #292555) */
+  .auth-shell {
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    background: var(--app-hero-gradient);
+    padding: 1rem;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    color: #292555;
+  }
+
+  .auth-panel {
+    width: 100%;
+    max-width: 28rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(41, 37, 85, 0.15);
+    background-color: #ffffff;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .auth-title {
+    font-family: var(--font-heading-fallback);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+    color: #292555;
+  }
+
+  .auth-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgba(41, 37, 85, 0.65);
+  }
+
+  .auth-spinner {
+    display: inline-block;
+    height: 2rem;
+    width: 2rem;
+    animation: auth-spin 1s linear infinite;
+    border-radius: 9999px;
+    border-width: 4px;
+    border-style: solid;
+    border-color: rgba(41, 37, 85, 0.2);
+    border-right-color: #292555;
+  }
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+
+  .wrap-break-word {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+
+@utility animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@utility animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@utility animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@utility animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@utility animate-dropdown {
+  animation: dropdown 0.2s ease-out;
+}
+
+@keyframes dropdown {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@utility animate-dropdown {
+  animation: dropdown 0.2s ease-out;
+}
+
+@keyframes dropdown {
+  0% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 374px) {
+  .support-engine-image {
+    height: 265px;
+  }
+}
+
+@media (min-width: 375px) and (max-width: 424px) {
+  .support-engine-image {
+    height: 280px;
+  }
+}
+
+@media (min-width: 425px) and (max-width: 460px) {
+  .support-engine-image {
+    height: 300px;
+  }
+}
+
+@media (min-width: 461px) and (max-width: 560px) {
+  .support-engine-image {
+    height: 340px;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 704px) {
+  .support-engine-image {
+    height: 380px;
+  }
+}
+
+@media (min-width: 704px) and (max-width: 767px) {
+  .support-engine-image {
+    height: 430px;
+  }
+}
+
+/* .support-engine-image {
+
+  @media (max-width: 424px) {
+    height: 280px;
+  }
+
+  @media (max-width: 424px) {
+    height: 280px;
+  }
+
+  @media (max-width: 320) {
+    height: 260px;
+  }
+} */
