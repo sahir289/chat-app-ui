@@ -3,7 +3,7 @@
 import React, { useCallback } from "react";
 import { X } from "lucide-react";
 
-const STORAGE_KEY = "mitravarta_widget_overview_seen";
+const STORAGE_KEY = "queriesresolve_widget_overview_seen";
 
 const BACKEND_URL =
   typeof window !== "undefined"

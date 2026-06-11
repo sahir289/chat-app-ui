@@ -26,7 +26,7 @@ export default function CTASection() {
             <br />
             Conversations Today
             <br />
-            with Mitra Varta
+            with Queries Resolve
           </motion.h2>
 
           <motion.p
@@ -36,7 +36,7 @@ export default function CTASection() {
             transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
             className="mt-[22px] max-w-[480px] text-[15px] font-normal text-[#2c2c2c] sm:text-[17px] lg:text-[18px] xl:text-[20px]"
           >
-            Join the businesses leveraging Mitra Varta to engage visitors,
+            Join the businesses leveraging Queries Resolve to engage visitors,
             capture leads, and accelerate growth.
           </motion.p>
 

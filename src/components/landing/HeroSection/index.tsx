@@ -36,7 +36,7 @@ export default function HeroSection() {
                 >
                     Do you want to respond to your users 24/7? Do you want visitors to get
                     answers <br className="hidden md:block" />
-                    to their question quickly? Mitra Varta is for you to engage your users
+                    to their question quickly? Queries Resolve is for you to engage your users
                     and capture leads.
                 </motion.p>
 

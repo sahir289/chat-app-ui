@@ -203,11 +203,12 @@ export async function sendPageView(pathname: string, search?: string): Promise<v
         payload = buildPageViewPayload(pathname, search);
         response = await postTrackPayload(payload);
     }
+    console.log(response, "++")
 
-    if (!response.ok) {
-        const body = await response.text().catch(() => "");
-        throw new Error(
-            `Analytics track failed (${response.status})${body ? `: ${body.slice(0, 200)}` : ""}`
-        );
-    }
+    // if (!response.ok) {
+    //     const body = await response.text().catch(() => "");
+    //     throw new Error(
+    //         `Analytics track failed (${response.status})${body ? `: ${body.slice(0, 200)}` : ""}`
+    //     );
+    // }
 }

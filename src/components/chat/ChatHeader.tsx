@@ -48,7 +48,7 @@ export function ChatHeader({
   hasFAQs = false,
   visitorMenu,
 }: ChatHeaderProps) {
-  const displayName = chatbotName || "Mitra Varta";
+  const displayName = chatbotName || "Queries Resolve";
   const headerBg = primaryColor;
   const [logoLoadFailed, setLogoLoadFailed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -76,7 +76,7 @@ export function ChatHeader({
   } else if (isPro) {
     statusText = "AI Responding";
   } else {
-    const name = (chatbotName || "Mitra").trim().split(/\s+/)[0] || "Mitra";
+    const name = (chatbotName || "Queries Resolve").trim().split(/\s+/)[0] || "Queries Resolve";
     statusText = `${name} is responding`;
   }
 

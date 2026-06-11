@@ -12,7 +12,7 @@ import MitraAssistantSection from "@/components/landing/MitraAssistantSection";
 import TimelineDesign from "@/components/landing/TimelineDesign";
 import FeaturesSection from "@/components/landing/FeaturesSection";
 import UsecasesSection from "@/components/landing/UsecasesSection";
-import WhyChooseMitraVarta from "@/components/landing/WhyChooseMitraVarta";
+import WhyChooseQueriesResolve from "@/components/landing/WhyChooseQueriesResolve";
 import IntegrationSection from "@/components/landing/IntegrationSection";
 import PricingSection from "@/components/landing/PricingSection";
 import FAQSection from "@/components/landing/FAQSection";
@@ -41,7 +41,7 @@ export default function HomePage() {
         <TimelineDesign />
         <FeaturesSection />
         <UsecasesSection />
-        <WhyChooseMitraVarta />
+        <WhyChooseQueriesResolve />
         <TestimonialsSection />
         <IntegrationSection />
         <PricingSection />

@@ -2,17 +2,17 @@ import { Metadata } from 'next'
 import RegisterPage from './registerPage'
 
 export const metadata: Metadata = {
-  title: 'Register | Mitra Varta',
+  title: 'Register | Queries Resolve',
   description:
-    'Create a Mitra Varta account and launch an AI assistant for your website in minutes.',
-  keywords: ['Mitra Varta register', 'sign up', 'AI chatbot setup'],
+    'Create a Queries Resolve account and launch an AI assistant for your website in minutes.',
+  keywords: ['Queries Resolve register', 'sign up', 'AI chatbot setup'],
   alternates: {
     canonical: '/auth/register',
   },
   openGraph: {
-    title: 'Register | Mitra Varta',
+    title: 'Register | Queries Resolve',
     description:
-      'Sign up for Mitra Varta to automate customer chats and improve website engagement.',
+      'Sign up for Queries Resolve to automate customer chats and improve website engagement.',
     url: '/auth/register',
     type: 'website',
     images: [
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
         url: '/ogImage.jpg',
         width: 1200,
         height: 630,
-        alt: 'Mitra Varta registration page',
+        alt: 'Queries Resolve registration page',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Register | Mitra Varta',
-    description: 'Create your Mitra Varta account and get started.',
+    title: 'Register | Queries Resolve',
+    description: 'Create your Queries Resolve account and get started.',
     images: ['/ogImage.jpg'],
   },
 }

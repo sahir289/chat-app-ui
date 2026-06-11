@@ -17,7 +17,7 @@ export default function MitraAssistantSection() {
                         </div>
 
                         <h2 className="font-montserrat text-2xl md:text-[36px] xl:text-[48px] font-semibold leading-[1.05] text-[#242424]">
-                            Meet Mitra Varta, Your
+                            Meet QueriesResolve, Your
                             <br />
                             AI Chat Assistant
                         </h2>
@@ -37,7 +37,7 @@ export default function MitraAssistantSection() {
                     {/* Right Content */}
                     <div className="w-full lg:pt-[88px] text-center md:text-left max-w-[650px] mx-auto">
                         <p className="mb-[34px] max-w-[90%] font-montserrat font-normal text-[#71717B] md:mt-6 text-[16px] 2xl:text-[18px] leading-[1.6] tracking-[-0.02em]">
-                        Mitra Varta is an AI-powered Chatbot that turns your website into a smart, always-on assistant.
+                        Queries Resolve is an AI-powered Chatbot that turns your website into a smart, always-on assistant.
                         </p>
 
                         <div className="flex aspect-[650/546] w-full max-w-[650px] items-center justify-center overflow-hidden rounded-[30px] bg-[#F4F4F4] mx-auto">

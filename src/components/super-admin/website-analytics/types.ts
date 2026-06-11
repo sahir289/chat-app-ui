@@ -136,15 +136,15 @@ export interface WebsiteAnalyticsDecryptIpResponse {
 }
 
 export const WEBSITE_ANALYTICS_SITES = {
-    serviots: {
-        id: "serviots",
-        label: "Serviots Website",
-        description: "Serviots marketing site traffic and engagement",
-    },
-    mitraVarta: {
-        id: "mitra-varta",
-        label: "Mitra Varta Website",
-        description: "Mitra Varta marketing site traffic and engagement",
+    // serviots: {
+    //     id: "serviots",
+    //     label: "Serviots Website",
+    //     description: "Serviots marketing site traffic and engagement",
+    // },
+    QueriesResolve: {
+        id: "queries-resolve",
+        label: "QueriesResolve Website",
+        description: "QueriesResolve marketing site traffic and engagement",
     },
 } as const;
 
@@ -152,18 +152,17 @@ export type WebsiteAnalyticsSiteId =
     (typeof WEBSITE_ANALYTICS_SITES)[keyof typeof WEBSITE_ANALYTICS_SITES]["id"];
 
 export const WEBSITE_ANALYTICS_SITE_OPTIONS = [
-    WEBSITE_ANALYTICS_SITES.serviots,
-    WEBSITE_ANALYTICS_SITES.mitraVarta,
+    WEBSITE_ANALYTICS_SITES.QueriesResolve,
 ] as const;
 
 export const WEBSITE_ANALYTICS_DEFAULT_SITE: WebsiteAnalyticsSiteId =
-    WEBSITE_ANALYTICS_SITES.serviots.id;
+    WEBSITE_ANALYTICS_SITES.QueriesResolve.id;
 
 export const WEBSITE_ANALYTICS_SITE_STORAGE_KEY = "website_analytics_selected_site";
 
 export function parseWebsiteAnalyticsSite(value: unknown): WebsiteAnalyticsSiteId {
-    if (value === WEBSITE_ANALYTICS_SITES.mitraVarta.id) {
-        return WEBSITE_ANALYTICS_SITES.mitraVarta.id;
+    if (value === WEBSITE_ANALYTICS_SITES.QueriesResolve.id) {
+        return WEBSITE_ANALYTICS_SITES.QueriesResolve.id;
     }
     return WEBSITE_ANALYTICS_DEFAULT_SITE;
 }
@@ -171,14 +170,14 @@ export function parseWebsiteAnalyticsSite(value: unknown): WebsiteAnalyticsSiteI
 export function getWebsiteAnalyticsSiteDescription(site: WebsiteAnalyticsSiteId): string {
     return (
         WEBSITE_ANALYTICS_SITE_OPTIONS.find((option) => option.id === site)?.description ??
-        WEBSITE_ANALYTICS_SITES.serviots.description
+        WEBSITE_ANALYTICS_SITES.QueriesResolve.description
     );
 }
 
 export function getWebsiteAnalyticsSiteLabel(site: WebsiteAnalyticsSiteId): string {
     return (
         WEBSITE_ANALYTICS_SITE_OPTIONS.find((option) => option.id === site)?.label ??
-        WEBSITE_ANALYTICS_SITES.serviots.label
+        WEBSITE_ANALYTICS_SITES.QueriesResolve.label
     );
 }
 

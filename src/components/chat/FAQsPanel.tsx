@@ -10,7 +10,7 @@ interface FAQ {
 }
 
 /** Platform attribution in the FAQ footer (not the tenant chatbot display name). */
-const PLATFORM_BRAND_NAME = "Mitra Varta";
+const PLATFORM_BRAND_NAME = "Queries Resolve";
 
 interface FAQsPanelProps {
   faqs: FAQ[];

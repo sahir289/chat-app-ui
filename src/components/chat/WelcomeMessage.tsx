@@ -27,7 +27,7 @@ export function WelcomeMessage({
   quickReplies,
   onQuickReplyClick,
 }: WelcomeMessageProps) {
-  const displayName = chatbotName || "Mitra Varta";
+  const displayName = chatbotName || "Queries Resolve";
   const customMessage = welcomeMessage || "Hello! I'm Mitra. How can I help you today?";
   const bubbleBg = leftMessageBackgroundColor || primaryColor;
   const bubbleText = leftMessageTextColor || textColor;

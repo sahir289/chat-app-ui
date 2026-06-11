@@ -1,7 +1,7 @@
 export const BACKEND_URL =
     process.env.NEXT_PUBLIC_BACKEND_URL;
 
-export const STORAGE_KEY = "mitravarta_chat_messages";
+export const STORAGE_KEY = "queriesresolve_chat_messages";
 
 /**
  * Generates a scoped storage key for chat messages based on widgetKey
@@ -9,6 +9,6 @@ export const STORAGE_KEY = "mitravarta_chat_messages";
  * @returns Scoped storage key string
  */
 export function getMessagesStorageKey(widgetKey?: string): string {
-    return widgetKey ? `mitravarta_chat_messages_${widgetKey}` : "mitravarta_chat_messages";
+    return widgetKey ? `queriesresolve_chat_messages_${widgetKey}` : "queriesresolve_chat_messages";
 }
 

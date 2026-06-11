@@ -185,14 +185,15 @@ export default function RegisterPage() {
           >
             <Link href="/" className="inline-flex items-center gap-2">
               <div className="relative h-24 w-24 sm:h-28 sm:w-28 xl:h-28 xl:w-40 lg:h-20 lg:w-28">
-                <Image
+                {/* <Image
                   src="/mitraVarta.svg"
                   alt="Mitra Varta logo"
                   fill
                   sizes="(max-width: 640px) 96px, (max-width: 1024px) 112px, 160px"
                   className="object-contain"
                   priority
-                />
+                /> */}
+                QueriesResolve
               </div>
             </Link>
 

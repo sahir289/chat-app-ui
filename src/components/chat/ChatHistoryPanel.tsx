@@ -10,7 +10,7 @@ import type { ChatMessage, WidgetChatSummary } from "./types";
 type HistoryMode = "list" | "transcript";
 
 /** Platform attribution (matches FAQsPanel). */
-const PLATFORM_BRAND_NAME = "Mitra Varta";
+const PLATFORM_BRAND_NAME = "Queries Resolve";
 
 interface ChatHistoryPanelProps {
   mode: HistoryMode;

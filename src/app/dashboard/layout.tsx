@@ -382,7 +382,8 @@ function DashboardLayoutContent({
       >
         <div className="mb-5 flex items-center justify-between gap-2 px-1">
           <div className="relative lg:h-10 h-8 min-w-0 flex-1">
-            <Image src="/mitraVarta.svg" alt="Mitra Varta logo" fill className="object-contain object-left" />
+            {/* <Image src="/mitraVarta.svg" alt="Mitra Varta logo" fill className="object-contain object-left" /> */}
+            QueriesResolve
           </div>
           <button
             type="button"
@@ -506,14 +507,15 @@ function DashboardLayoutContent({
             <div className={`mb-2 min-h-14 flex items-center gap-2 px-0.5 ${isSidebarExpanded ? "justify-between" : "justify-center"}`}>
               {isSidebarExpanded && (
                 <div className="relative h-10 w-[7.5rem] shrink-0">
-                  <Image
+                  {/* <Image
                     src="/mitraVarta.svg"
                     alt="Mitra Varta logo"
                     fill
                     className="object-contain"
                     draggable={false}
                     onContextMenu={(e) => e.preventDefault()}
-                  />
+                  /> */}
+                  QueriesResolve
                 </div>
               )}
 

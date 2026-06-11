@@ -14,7 +14,7 @@ export default function Logo({ onHomeClick }: LogoProps) {
             onClick={onHomeClick}
         >
             <div className="relative h-8 w-28 md:h-10 xl:w-32">
-                <Image
+                {/* <Image
                     src="/mitraVarta.svg"
                     alt="Mitra Varta logo"
                     fill
@@ -22,7 +22,8 @@ export default function Logo({ onHomeClick }: LogoProps) {
                     priority
                     draggable={false}
                     onContextMenu={(e) => e.preventDefault()}
-                />
+                /> */}
+                QueriesResolve
             </div>
         </Link>
     );

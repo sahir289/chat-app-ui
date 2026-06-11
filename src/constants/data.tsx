@@ -1,5 +1,5 @@
 import { Testimonial } from "@/components/landing/Testimonials/types";
-import { ComparisonFeature } from "@/components/landing/WhyChooseMitraVarta/types";
+import { ComparisonFeature } from "@/components/landing/WhyChooseQueriesResolve/types";
 import { Star, Triangle } from "lucide-react";
 import Link from "next/link";
 import {
@@ -323,14 +323,14 @@ export const privacySections = [
     content: (
       <>
         <p>
-          Mitra Varta ("we", "our", or "us") provides an AI-powered chatbot API
+          Queries Resolve ("we", "our", or "us") provides an AI-powered chatbot API
           that enables website owners to enhance user engagement and automate
           customer interactions. This Privacy Policy explains how we collect,
           use, store, and protect information when our chatbot is integrated
           into your website.
         </p>
         <p>
-          By using the Mitra Varta Chatbot API, you agree to the terms outlined
+          By using the Queries Resolve Chatbot API, you agree to the terms outlined
           in this Privacy Policy.
         </p>
       </>
@@ -465,7 +465,7 @@ export const privacySections = [
     title: "8. Responsibilities of Website Owners",
     content: (
       <>
-        <p>Website owners integrating Mitra Varta are responsible for:</p>
+        <p>Website owners integrating Queries Resolve are responsible for:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>Informing their users about chatbot usage</li>
           <li>Obtaining necessary user consent where required</li>
@@ -555,7 +555,7 @@ export const termsSections = [
       <>
         <p>
           These Terms of Service ("Terms") govern your access to and use of the
-          Mitra Varta Chatbot API ("Service"), provided by Mitra Varta ("we",
+          Queries Resolve Chatbot API ("Service"), provided by Queries Resolve ("we",
           "our", or "us").
         </p>
         <p>
@@ -572,7 +572,7 @@ export const termsSections = [
     content: (
       <>
         <p>
-          Mitra Varta provides an AI-powered chatbot API that allows website
+          Queries Resolve provides an AI-powered chatbot API that allows website
           owners to:
         </p>
         <ul className="list-disc space-y-1 pl-5">
@@ -775,7 +775,7 @@ export const termsSections = [
     content: (
       <>
         <p>
-          You agree to indemnify and hold Mitra Varta harmless from any claims,
+          You agree to indemnify and hold Queries Resolve harmless from any claims,
           damages, or losses arising from:
         </p>
         <ul className="list-disc space-y-1 pl-5">
@@ -880,7 +880,7 @@ export const footerBrand = {
   tagline: "",
   description:
     "Transform customer support with an AI assistant trained on your own documentation.",
-  copyright: <>© 2026 Mitra Varta </>,
+  copyright: <>© 2026 Queries Resolve </>,
 };
 
 /** @deprecated Use footerNavColumns */
@@ -1156,10 +1156,10 @@ export const FAQ_INITIAL_VISIBLE_COUNT = 5;
 
 export const faqsSectionData = [
   {
-    question: "What is Mitra Varta Chatbot?",
+    question: "What is Queries Resolve Chatbot?",
     answer: (
       <>
-        Mitra Varta is a true companion of every business, organization, and
+        Queries Resolve is a true companion of every business, organization, and
         individual who wants to make a strong online presence for their
         customers. It is an AI-powered chatbot that helps businesses automate
         conversations on their website. It does a lot of things for users, such
@@ -1218,7 +1218,7 @@ export const faqsSectionData = [
     answer: (
       <>
         The Free plan is designed for basic usage and allows you to explore the
-        core features of Mitra Varta, such as chatbot integration, limited
+        core features of Queries Resolve, such as chatbot integration, limited
         chats, and basic analytics.
         <br />
         <strong>
@@ -1295,31 +1295,31 @@ export const testimonials: Testimonial[] = [
 export const comparisonData: ComparisonFeature[] = [
   {
     feature: "AI Responses",
-    mitraVarta: "yes",
+    queriesResolve: "yes",
     traditionalChat: "no",
     basicLiveChat: "no",
   },
   {
     feature: "24/7 Automation",
-    mitraVarta: "yes",
+    queriesResolve: "yes",
     traditionalChat: "no",
     basicLiveChat: "no",
   },
   {
     feature: "Lead Capture",
-    mitraVarta: "yes",
+    queriesResolve: "yes",
     traditionalChat: "partial",
     basicLiveChat: "no",
   },
   {
     feature: "Easy Setup",
-    mitraVarta: "yes",
+    queriesResolve: "yes",
     traditionalChat: "partial",
     basicLiveChat: "yes",
   },
   {
     feature: "Smart Analytics",
-    mitraVarta: "yes",
+    queriesResolve: "yes",
     traditionalChat: "no",
     basicLiveChat: "no",
   },
@@ -1327,8 +1327,8 @@ export const comparisonData: ComparisonFeature[] = [
 
 export const comparisonColumns = [
   {
-    key: "mitraVarta",
-    label: "Mitra Varta",
+    key: "queriesResolve",
+    label: "QueriesResolve",
   },
   {
     key: "traditionalChat",

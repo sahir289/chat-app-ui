@@ -28,8 +28,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Mitra Varta - Your Ai assistant for your website",
-  description: "Mitra Varta - Your AI assistant for your website and services",
+  title: "Queries Resolve - Your Ai assistant for your website",
+  description: "Queries Resolve - Your AI assistant for your website and services",
 };
 
 export default function RootLayout({

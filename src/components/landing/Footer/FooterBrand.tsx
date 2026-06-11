@@ -9,14 +9,15 @@ export function FooterBrand() {
     <div className="flex max-w-[340px] flex-col">
       <Link href="/" className="inline-flex w-fit outline-offset-4">
         <div className="relative h-[40px] w-[170px] sm:h-[44px] sm:w-[187px]">
-          <Image
+          {/* <Image
             src="/mitraVartaFooterLogo.svg"
             alt="Mitra Varta"
             fill
             className="object-contain object-left"
             draggable={false}
             onContextMenu={(e) => e.preventDefault()}
-          />
+          /> */}
+          QueriesResolve
         </div>
       </Link>
 
@@ -36,7 +37,7 @@ export function FooterBrand() {
           rel="noopener noreferrer"
           className="text-[#EAAA3C] hover:underline"
         >
-          A product of Serviots
+          A product of KhelGuru
         </a>
       </p>
 

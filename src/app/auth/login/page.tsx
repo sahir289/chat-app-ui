@@ -2,17 +2,17 @@ import { Metadata } from 'next'
 import LoginPage from './loginPage'
 
 export const metadata: Metadata = {
-  title: 'Login | Mitra Varta',
+  title: 'Login | Queries Resolve',
   description:
-    'Log in to your Mitra Varta account to manage your AI assistant and website conversations.',
-  keywords: ['Mitra Varta login', 'login', 'AI assistant dashboard'],
+    'Log in to your Queries Resolve account to manage your AI assistant and website conversations.',
+  keywords: ['Queries Resolve login', 'login', 'AI assistant dashboard'],
   alternates: {
     canonical: '/auth/login',
   },
   openGraph: {
-    title: 'Login | Mitra Varta',
+    title: 'Login | Queries Resolve',
     description:
-      'Access your Mitra Varta account and continue managing AI-powered conversations.',
+      'Access your Queries Resolve account and continue managing AI-powered conversations.',
     url: '/auth/login',
     type: 'website',
     images: [
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
         url: '/ogImage.jpg',
         width: 1200,
         height: 630,
-        alt: 'Mitra Varta login page',
+        alt: 'Queries Resolve login page',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Login | Mitra Varta',
-    description: 'Sign in to your Mitra Varta account.',
+    title: 'Login | Queries Resolve',
+    description: 'Sign in to your Queries Resolve account.',
     images: ['/ogImage.jpg'],
   },
 }

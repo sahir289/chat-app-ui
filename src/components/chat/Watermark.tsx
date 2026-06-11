@@ -7,7 +7,7 @@ interface WatermarkProps {
 }
 
 export function Watermark({
-  platformName = "Mitra Varta",
+  platformName = "Queries Resolve",
   homepageUrl,
   className = "",
 }: WatermarkProps) {
